@@ -1,0 +1,100 @@
+/* episodes.css — Trap in Context (limpio y urbano) */
+
+:root{
+  --black: #000000;
+  --white: #ffffff;
+  --red: #B22222;
+  --wine: #350A0A;
+  --muted: #cfcfcf;
+}
+
+/* reset mínimo */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased}
+
+/* HEADER (no rompe nada de tu index) */
+.site-header{
+  position:sticky; top:0; z-index:40;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.header-menu{
+  max-width:1200px; margin:0 auto; display:flex; gap:18px; align-items:center; padding:12px 20px;
+  font-family:Archivo, Inter, sans-serif;
+}
+.header-menu-item{ color: rgba(255,255,255,0.9); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.header-menu-item:hover{ background: rgba(255,255,255,0.03); transform: translateY(-1px); transition: all .12s ease; }
+.header-menu-item.selected{ background: var(--red); color: var(--white); box-shadow: 0 6px 18px rgba(178,34,34,0.16) }
+
+/* HERO layout */
+.episodes-hero{ position:relative; max-width:1200px; margin:28px auto; padding:44px 20px 80px; overflow:hidden; }
+
+/* Textura sutil tipo "pared" hecha con gradientes (sin imágenes externas) */
+.episodes-hero::before{
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:
+    radial-gradient(400px 200px at 8% 10%, rgba(53,10,10,0.10), transparent 25%),
+    radial-gradient(340px 180px at 90% 20%, rgba(178,34,34,0.06), transparent 30%),
+    linear-gradient(180deg, rgba(0,0,0,0.86), rgba(0,0,0,0.92));
+  pointer-events:none;
+}
+.episodes-hero::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background-image: radial-gradient(circle at 10% 80%, rgba(178,34,34,0.02), transparent 20%);
+  pointer-events:none;
+}
+
+/* sticker croc (corner) */
+.sticker-croc{ position:absolute; top:10px; left:10px; z-index:2; transform:rotate(-8deg); }
+.croc-svg{ width:140px; height:auto; display:block; }
+.croc-svg path{ fill: var(--wine); stroke: var(--white); stroke-width:6px; paint-order:stroke; }
+
+/* contenido principal con margen para el sticker */
+.hero-inner{ position:relative; max-width:880px; margin-left:180px; padding:12px 18px; z-index:1; }
+
+/* Eyebrow */
+.eyebrow{ display:inline-block; font-family:Archivo, Inter; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:6px 12px; border-radius:999px; background: rgba(178,34,34,0.08); border:1px solid rgba(178,34,34,0.14); color: var(--white); font-size:12px; }
+
+/* Título (graffiti feel pero legible) */
+.main-title{ margin:14px 0 6px; font-family:Bangers, 'Archivo', sans-serif; font-size: clamp(34px, 6.5vw, 62px); line-height:0.96; color:var(--white);
+  text-shadow: 0 6px 18px rgba(0,0,0,0.68), 0 0 12px rgba(178,34,34,0.14); }
+.main-title .accent-title{ color: var(--red); text-shadow: 0 6px 22px rgba(178,34,34,0.28); }
+
+/* Subtítulo / nombre del episodio */
+.episode-name{ margin:0 0 12px; color: var(--muted); font-weight:700; font-family:Archivo; }
+
+/* Descripción */
+.episode-desc{ color: rgba(255,255,255,0.95); font-size:16px; line-height:1.6; max-width:820px; margin-bottom:18px; }
+
+/* controles */
+.controls-row{ margin:14px 0 20px; display:flex; gap:12px; align-items:center; }
+
+/* botón estilo sticker */
+.btn-listen{
+  display:inline-block; text-decoration:none; font-family:Archivo, Inter; font-weight:700;
+  padding:12px 18px; border-radius:12px; background: var(--wine); color:var(--white);
+  border:4px solid #fff; box-shadow: 6px 8px 0 rgba(0,0,0,0.45);
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+.btn-listen:hover{ transform: translateY(-6px); background: var(--red); box-shadow: 10px 12px 0 rgba(0,0,0,0.45); }
+
+/* reproductor */
+.player-wrap{ max-width:880px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.04); box-shadow: 0 12px 40px rgba(0,0,0,0.6); background: rgba(255,255,255,0.01); }
+.sc-player{ width:100%; height:166px; border:0; display:block; }
+
+/* responsive */
+@media (max-width:1000px){
+  .hero-inner{ margin-left:24px; }
+  .sticker-croc{ transform: scale(.9) rotate(-8deg); left:6px; top:6px; }
+}
+@media (max-width:720px){
+  .hero-inner{ margin-left:0; padding: 8px; }
+  .main-title{ font-size: clamp(28px, 9vw, 44px); }
+  .croc-svg{ width:110px; }
+}
+@media (max-width:420px){
+  .croc-svg{ display:none; }
+  .btn-listen{ width:100%; text-align:center; box-sizing:border-box; }
+  .episode-desc{ font-size:15px; }
+}

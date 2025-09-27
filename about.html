@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - Trap in Context</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="about-wrapper">
+    <!-- Fondo grande (visily) -->
+    <div class="rectangle"></div>
+
+    <!-- Título -->
+    <h1 class="about-title">About the Podcast</h1>
+
+    <!-- Botón View more (no funcional) -->
+    <button class="btn-viewmore">View more</button>
+
+    <!-- Flecha izquierda -->
+    <button class="btn-arrow btn-arrow-left" aria-label="Prev">‹</button>
+
+    <!-- Flecha derecha -->
+    <button class="btn-arrow btn-arrow-right" aria-label="Next">›</button>
+
+    <!-- GRÁFICA (SVG) -->
+    <div class="line_chart" role="img" aria-label="Line chart showing podcast metrics">
+      <div class="chart-box">
+        <svg viewBox="0 0 560 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Línea negra (Monthly Listeners) -->
+          <polyline points="20,120 120,110 220,170 320,200 420,190 520,210"
+                    fill="none" stroke="#1b1b1b" stroke-width="2"/>
+          <g fill="#1b1b1b">
+            <circle cx="20" cy="120" r="3"/><circle cx="120" cy="110" r="3"/>
+            <circle cx="220" cy="170" r="3"/><circle cx="320" cy="200" r="3"/>
+            <circle cx="420" cy="190" r="3"/><circle cx="520" cy="210" r="3"/>
+          </g>
+
+          <!-- Línea roja (Total Plays) -->
+          <polyline points="20,70 120,95 220,80 320,140 420,90 520,160"
+                    fill="none" stroke="#c63b3b" stroke-width="2"/>
+          <g fill="#c63b3b">
+            <circle cx="20" cy="70" r="3"/><circle cx="120" cy="95" r="3"/>
+            <circle cx="220" cy="80" r="3"/><circle cx="320" cy="140" r="3"/>
+            <circle cx="420" cy="90" r="3"/><circle cx="520" cy="160" r="3"/>
+          </g>
+
+          <!-- Línea rojo oscuro (Social Shares) -->
+          <polyline points="20,95 120,135 220,115 320,180 420,155 520,250"
+                    fill="none" stroke="#972a2a" stroke-width="2"/>
+          <g fill="#972a2a">
+            <circle cx="20" cy="95" r="3"/><circle cx="120" cy="135" r="3"/>
+            <circle cx="220" cy="115" r="3"/><circle cx="320" cy="180" r="3"/>
+            <circle cx="420" cy="155" r="3"/><circle cx="520" cy="250" r="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Legend (pequeña, arriba de la gráfica) -->
+      <div class="chart-legend">
+        <span><i class="dot dot-red"></i> Total Plays</span>
+        <span><i class="dot dot-black"></i> Monthly Listeners</span>
+        <span><i class="dot dot-darkred"></i> Social Media Shares</span>
+      </div>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="mission-vision">
+      <h3>Mission</h3>
+      <p>
+        Our mission is to create a powerful and engaging space where listeners can explore the roots,
+        stories, and impact of Latin American trap music. We aim to inform, connect, and inspire through
+        sound, culture, and real voices from the streets.
+      </p>
+
+      <h3>Vision</h3>
+      <p>
+        Our vision is to become the leading digital platform for Latin urban music content, highlighting
+        underground talent, promoting cultural awareness, and creating a global community of trap lovers.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

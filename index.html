@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trap in context</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="container">
+    <div class="Logo"><img src="img/Logo - Trap in Context.png" alt=""></div>
+    
+
+    
+    <div class="textbox">
+      <input type="text" placeholder="Search episodes, artists...">
+    </div>
+    
+   <nav class="header-menu">
+  <a href="about.html" class="header-menu-item selected">About Us</a>
+  <a href="episodes.html" class="header-menu-item">Episodes</a>
+  <div class="header-menu-item">Artists</div>
+  <div class="header-menu-item">History</div>
+</nav>
+
+    
+    <img src="img/Usuario.png" alt="User" class="user-icon">
+    
+    <button class="button contact">CONTACT US</button>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <img src="img/Trap in context icon.png" alt="Trap in context banner">
+  </section>
+
+  <!-- PODCAST INFO -->
+  <section class="podcast-info">
+    <img src="img/Foto perfil podcast.jpg" alt="Podcast" class="podcast-icon">
+    <h1>Trap in context</h1>
+    <p class="creator">by Valentina Rojas <img src="img/Verificado.png" alt="Verified" class="verified"></p>
+
+    <div class="actions">
+      <button class="likes">234 ❤️</button>
+      <button class="share">Share</button>
+      <img src="img/Twitter.png" alt="Twitter">
+      <img src="img/Facebook.png" alt="Facebook">
+      <img src="img/YouTube.png" alt="YouTube">
+    </div>
+
+    <div class="stats">
+      <div>
+        <p class="label">Episodes</p>
+        <p class="value">116</p>
+      </div>
+      <div>
+        <p class="label">Artists</p>
+        <p class="value">1M</p>
+      </div>
+      <div>
+        <p class="label">Followers</p>
+        <p class="value"><img src="img/Diamante.png" alt="diamond"> 2M</p>
+      </div>
+      <div>
+        <p class="label">Likes</p>
+        <p class="value"><img src="img/Diamante.png" alt="diamond"> 5.9M</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mock - Episodes</title>
+
+  <!-- Inter (igual que tu diseño) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset / base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#F8F9FB;
+      color:#171A1F;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Contenedor general (alineado con sidebar) */
+    .page-container{
+      max-width: 1440px;
+      margin: 18px auto;
+      padding: 0 20px;
+      display:flex;
+      gap: 24px;
+      align-items: flex-start; /* clave: que empiece arriba, alineado con sidebar */
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar{
+      width: 276px;                /* EXACTO igual a tu diseño */
+      flex: 0 0 276px;
+      background:#FFFFFF;
+      border-radius:6px;
+      border:1px solid #F3F4F6;
+      padding:16px;
+    }
+    .sidebar h3{font-size:16px;margin-bottom:12px;color:#171A1F}
+    .filter-group{margin-bottom:18px}
+    .filter-group h4{font-size:14px;margin-bottom:8px;color:#171A1F}
+    .filter-group label{display:block;font-size:13px;color:#444;margin-bottom:6px}
+    .views-range input[type="range"]{width:100%}
+    .views-labels{display:flex;justify-content:space-between;font-size:12px;color:#777;margin-top:6px}
+    .filter-actions{display:flex;gap:8px;margin-top:8px}
+    .clear-btn{background:transparent;border:none;color:#B22222;padding:8px 10px;border-radius:6px;cursor:pointer}
+    .apply-btn{background:#B22222;border:none;color:white;padding:8px 10px;border-radius:6px;cursor:pointer}
+
+    /* ---------- MAIN (capítulos) ---------- */
+    .main-content{flex:1;padding-top:0}
+
+    .chapters-header{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .chapters-header .tabs{display:flex;gap:12px;flex:1}
+    .tab{color:#565D6D;text-decoration:none;padding-bottom:6px;font-weight:500}
+    .tab.active{color:#A41F1F;font-weight:700}
+    .tab.active::after{content:"";display:block;height:4px;background:#A41F1F;border-radius:2px;margin-top:6px}
+
+    .chapters-controls{display:flex;gap:12px;align-items:center}
+    .search-box input{padding:8px 10px;border-radius:6px;border:1px solid #E6E8EB}
+    .sort-by select{padding:8px;border-radius:6px;border:1px solid #E6E8EB}
+    .view-buttons button{padding:6px 8px;border-radius:6px;border:1px solid #E6E8EB;background:#fff;cursor:pointer}
+    .view-buttons button.active{background:#B22222;color:#fff;border-color:#B22222}
+
+    .results-count{flex-basis:100%;text-align:right;color:#9095A1;margin-top:6px;font-size:14px}
+
+    /* ---------- GRID DE CAPÍTULOS ---------- */
+    /* Fijamos columnas de 276px para que coincida con tu imagen */
+    .chapters-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 276px); /* 3 columnas exactas del ancho de la imagen */
+      gap: 24px;
+      justify-content: start; /* empieza junto a la sidebar */
+    }
+
+    .chapter-card{
+      width: 276px;
+      background:#FFFFFF;
+      border-radius:6px;
+      overflow:hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      text-align:left;
+    }
+
+    /* ----- MUY IMPORTANTE: FORZAR MEDIDAS y ANULAR position:absolute de Visily ----- */
+    /* selectores específicos para neutralizar reglas .image / .image {} absolutas */
+    .chapter-card img,
+    .chapter-card img.image,
+    .chapters-grid img,
+    img.image {
+      position: static !important;
+      display: block !important;
+      width: 276px !important;
+      height: 240px !important;
+      object-fit: cover !important;
+      margin: 0 auto !important;
+      border-radius: 0 !important;
+    }
+
+    .chapter-card h3{font-size:16px;padding:10px 12px 4px;color:#171A1F}
+    .chapter-card span{display:block;padding:0 12px 12px;color:#B22222;font-weight:700}
+
+    /* ---------- responsiveness ---------- */
+    @media (max-width: 1100px){
+      .chapters-grid{grid-template-columns: repeat(2, 276px); justify-content:center}
+    }
+    @media (max-width: 740px){
+      .page-container{flex-direction:column;padding:12px}
+      .sidebar{width:100%;flex:none;margin-bottom:12px}
+      .chapters-grid{grid-template-columns:1fr;justify-items:center}
+      .chapter-card{width:100%}
+      .chapter-card img{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- Página --- -->
+  <div class="page-container">
+
+    <!-- SIDEBAR (IZQ) -->
+    <aside class="sidebar">
+      <h3>Filter</h3>
+
+      <div class="filter-group">
+        <h4>Date</h4>
+        <label><input type="checkbox"> Recent</label>
+        <label><input type="checkbox"> Personalized</label>
+        <label><input type="checkbox"> All</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Views</h4>
+        <div class="views-range">
+          <input type="range" min="1" max="100" value="50">
+          <div class="views-labels"><span>Min</span><span>Max</span></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Countries</h4>
+        <label><input type="checkbox"> Latin America</label>
+        <label><input type="checkbox"> United States</label>
+        <label><input type="checkbox"> More</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Language</h4>
+        <label><input type="checkbox"> Spanish</label>
+        <label><input type="checkbox"> English</label>
+        <label><input type="checkbox"> Portuguese</label>
+        <label><input type="checkbox"> Other</label>
+      </div>
+
+      <div class="filter-actions">
+        <button class="clear-btn">Clear all</button>
+        <button class="apply-btn">Apply</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO (DERECHA) -->
+    <main class="main-content">
+
+      <!-- Header de capítulos -->
+      <div class="chapters-header">
+        <div class="tabs">
+          <a class="tab active" href="#">Episodes</a>
+          <a class="tab" href="#">Artists</a>
+          <a class="tab" href="#">Interviews</a>
+        </div>
+
+        <div class="chapters-controls">
+          <div class="search-box"><input type="text" placeholder="Search episodes"></div>
+          <div class="sort-by"><label for="sort">Sort by:</label>
+            <select id="sort"><option>Price: Low to High</option><option>Price: High to Low</option></select>
+          </div>
+          <div class="view-buttons"><button class="grid-view active">⬜</button><button class="list-view">≡</button></div>
+        </div>
+
+        <div class="results-count">116 results</div>
+      </div>
+
+      <!-- Grid de capítulos (3x3) -->
+      <div class="chapters-grid">
+        <div class="chapter-card"><img class="image" src="img/Duki.webp" alt="C1"><h3>Chapter 1</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Ysy A.webp" alt="C2"><h3>Chapter 2</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Neo Pistea.jpeg" alt="C3"><h3>Chapter 3</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Hades66.webp" alt="C4"><h3>Chapter 4</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/ROA.webp" alt="C5"><h3>Chapter 5</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Cosculluela.webp" alt="C6"><h3>Chapter 6</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Blessd.webp" alt="C7"><h3>Chapter 7</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Ryan Castro.webp" alt="C8"><h3>Chapter 8</h3><span>$1.00</span></div>
+        <div class="chapter-card"><img class="image" src="img/Kris R.webp" alt="C9"><h3>Chapter 9</h3><span>$1.00</span></div>
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>
